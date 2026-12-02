@@ -1,48 +1,58 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>drone</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-gH2yIJqKdNHPEq0n4Mqa/HGKIhSkIHeL5AyhkYV8i59U5AR6csBvApHHNl/vI1Bx" crossorigin="anonymous">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.2/css/all.min.css"  rel="stylesheet" />
-</head>
-<body>
-    <nav class="navbar navbar-expand-lg navbar-light bg-light">
-        <div class="container">
-            <a class="navbar-brand" href=""#><i class="fa-solid fa-plane"></i></a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav">
-                <li class="nav-item">
-                <a class="nav-link active" aria-current="page" href="/">Home</a>
-                </li>
-                <li class="nav-item">
-                <a class="nav-link" href="/military">military</a>
-                </li>
-                <li class="nav-item">
-                <a class="nav-link" href="/public">public</a>
-                </li>
-            </ul>
-            </div>
-        </div>
-    </nav>
+<?php
+require_once '../vendor/autoload.php';
 
-    <div class="container">
-        <?php 
-        $url = $_SERVER["REQUEST_URI"];
+$loader = new \Twig\Loader\FilesystemLoader('../views');
+$twig = new \Twig\Environment($loader);
 
-        if ($url == "/") {
-            require "../views/main.php";
-        } elseif (preg_match('#^/military#', $url)) {
-            require "../views/military.php";
-        } elseif (preg_match('#^/public#', $url)) {
-            require "../views/public.php";
-        } 
-        ?>
-    </div>
-</body>
-</html>
+$url = $_SERVER["REQUEST_URI"];
+$title = "";
+$template = "";
+$context = [];
+
+$menu = [
+    [ "title" => "Home", "url" => "/" ],
+    [ "title" => "Military", "url" => "/military" ],
+    [ "title" => "Public", "url" => "/public" ]
+];
+
+if ($url == "/") {
+    $title = "Home";
+    $template = "main.twig";
+} elseif (preg_match('#^/military#', $url)) {
+    // Common variables for all Military pages
+    $title = "Military";
+    $template = "__object.twig"; // Default template
+    $context['image_url'] = "/military/image";
+    $context['info_url'] = "/military/info";
+
+    // Nested checks for sub-pages
+    if (preg_match('#^/military/image#', $url)) {
+        $template = "base_image.twig";
+        $context['is_image'] = true;
+        $context['image'] = "/images/MQ-9_Reaper.jpg";
+    } elseif (preg_match('#^/military/info#', $url)) {
+        $template = "military_info.twig";
+        $context['is_info'] = true;
+    }
+} elseif (preg_match('#^/public#', $url)) {
+    // Common variables for all Public pages
+    $title = "Public";
+    $template = "__object.twig";
+    $context['image_url'] = "/public/image";
+    $context['info_url'] = "/public/info";
+
+    // Nested checks for sub-pages
+    if (preg_match('#^/public/image#', $url)) {
+        $template = "base_image.twig";
+        $context['is_image'] = true;
+        $context['image'] = "/images/dji_mavic_4_pro.jpg";
+    } elseif (preg_match('#^/public/info#', $url)) {
+        $template = "public_info.twig";
+        $context['is_info'] = true;
+    }
+}
+
+$context['title'] = $title;
+$context['menu'] = $menu;
+
+echo $twig->render($template, $context);
