@@ -1,0 +1,44 @@
+{% extends "__layout.twig" %}
+
+{% block content %}
+    <h1>{{ object ? 'Editing a drone' : 'Adding a drone' }}</h1>
+    <hr>
+
+    {% if message %}
+        <div class="alert alert-info">
+            {{ message }}
+            <a href="/drone-object/{{ id }}">Open object</a>
+        </div>
+    {% endif %}
+
+    <form action="" enctype="multipart/form-data" method="POST" class="row g-3">
+        <div class="col-4">
+            <label class="form-label">Title</label>
+            <input type="text" class="form-control" name="title" value="{{ object.title }}">
+        </div>
+        <div class="col-4">
+            <label class="form-label">Short description</label>
+            <input type="text" class="form-control" name="description" value="{{ object.description }}">
+        </div>
+        <div class="col-4">
+            <label class="form-label">Type</label>
+            <select class="form-control" name="type">
+                {% for type in types %}
+                    <option value="{{ type.id }}" {% if type.id == object.type_id %}selected{% endif %}>
+                        {{ type.name|title }}
+                    </option>
+                {% endfor %}
+            </select>>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Image</label>
+            <input class="form-control" type="file" name="image">
+        </div>
+        <div class="col-12">
+            <textarea name="info" placeholder="Full description..." class="form-control" rows="5">{{ object.info }}</textarea>
+        </div>
+        <div class="col-12 text-end">
+            <button type="submit" class="btn btn-primary">{{ object ? 'Save' : 'Add' }}</button>
+        </div>
+    </form>
+{% endblock %}

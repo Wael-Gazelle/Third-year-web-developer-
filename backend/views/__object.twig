@@ -1,8 +1,9 @@
 {% extends "__layout.twig" %}
 
 {% block content %}
-    <!-- Sub-navigation using variables from the router -->
-    <ul class="nav nav-pills mb-4">
+    <p class="mt-3">{{ description }}</p>
+
+    <ul class="nav nav-pills my-3">
         <li class="nav-item">
             <a class="nav-link {{ is_image ? 'active' : '' }}" href="{{ image_url }}">Image</a>
         </li>
@@ -11,9 +12,9 @@
         </li>
     </ul>
 
-    <!-- CRITICAL FIX: This empty slot must exist so the image/info files have somewhere to inject their content -->
-    {% block objectContent %}
-        <p>Please select Image or Information.</p>
-    {% endblock %}
-
+    <div class="border p-3">
+        {% block objectContent %}
+            Choose above what you want to view =O
+        {% endblock %}
+    </div>
 {% endblock %}

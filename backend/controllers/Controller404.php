@@ -1,12 +1,12 @@
 <?php
-require_once "TwigBaseController.php";
+require_once "BaseDroneTwigController.php";
 
-class Controller404 extends TwigBaseController {
-    public $template = "404.twig"; 
+class Controller404 extends BaseDroneTwigController {
+    public $template = "404.twig";
     public $title = "Page not found";
 
-    public function get() {
-        http_response_code(404); // Sets the actual HTTP 404 status
-        parent::get();
+    public function get(array $context) {
+        http_response_code(404);
+        parent::get($context);
     }
 }

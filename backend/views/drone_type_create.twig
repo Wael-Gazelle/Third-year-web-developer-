@@ -1,0 +1,26 @@
+{% extends "__layout.twig" %}
+
+{% block content %}
+    <h1>Adding a drone type</h1>
+    <hr>
+
+    {% if message %}
+        <div class="alert alert-info">
+            {{ message }}
+        </div>
+    {% endif %}
+
+    <form action="" enctype="multipart/form-data" method="POST" class="row g-3">
+        <div class="col-6">
+            <label class="form-label">Name</label>
+            <input type="text" class="form-control" name="name">
+        </div>
+        <div class="col-6">
+            <label class="form-label">Image</label>
+            <input class="form-control" type="file" name="image">
+        </div>
+        <div class="col-12 text-end">
+            <button type="submit" class="btn btn-primary">Add</button>
+        </div>
+    </form>
+{% endblock %}

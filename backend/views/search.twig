@@ -1,0 +1,41 @@
+{% extends "__layout.twig" %}
+
+{% block content %}
+    <h1>Search</h1>
+
+    <form action="" class="row g-3 align-items-end mt-1">
+        <div class="col-md-3">
+            <label class="form-label">Type</label>
+            <select name="type" class="form-select">
+                <option value="">All</option>
+                {% for type in types %}
+                    <option value="{{ type.id }}" {% if type.id == selected_type %}selected{% endif %}>
+                        {{ type.name|title }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="col-md-3">
+            <label class="form-label">Name</label>
+            <input type="text" class="form-control" name="title" value="{{ search_title }}">
+        </div>
+
+        <div class="col-md-4">
+            <label class="form-label">Description</label>
+            <input type="text" class="form-control" name="info" value="{{ search_info }}">
+        </div>
+
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary w-100">Find</button>
+        </div>
+    </form>
+
+    <ul class="list-group mt-3">
+        {% for object in objects %}
+            <li class="list-group-item">
+                <a href="/drone-object/{{ object.id }}">{{ object.title }}</a>
+            </li>
+        {% endfor %}
+    </ul>
+{% endblock %}
