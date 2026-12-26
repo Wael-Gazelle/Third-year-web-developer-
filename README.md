@@ -18,8 +18,8 @@ A lightweight full-stack CRUD web application for cataloging and managing milita
 ## Screenshots
 
 ### Home Page (Drone Grid)
-![Home Page](<img width="1687" height="744" alt="image" src="https://github.com/user-attachments/assets/4d4fea42-86f8-430b-9b7a-d64074ac1eb9" />
-)
+<img width="1687" height="744" alt="image" src="https://github.com/user-attachments/assets/4eee0a90-41c5-49c8-b70b-12942f9071fc" />
+
 
 ### Search & Filter
 ![Search Page](screenshots/search.png)
