@@ -154,4 +154,4 @@ In `backend/public/index.php`, update the MySQL username/password if your local 
 cd public
 php -S localhost:9007
 ```
-Then open **http://localhost** in your browser.
+Then open **http://localhost:9007** in your browser.
