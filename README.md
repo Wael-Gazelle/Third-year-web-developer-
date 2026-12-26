@@ -20,18 +20,20 @@ A lightweight full-stack CRUD web application for cataloging and managing milita
 ### Home Page (Drone Grid)
 <img width="1687" height="744" alt="image" src="https://github.com/user-attachments/assets/4eee0a90-41c5-49c8-b70b-12942f9071fc" />
 
-
 ### Search & Filter
-![Search Page](screenshots/search.png)
+<img width="1561" height="652" alt="image" src="https://github.com/user-attachments/assets/71f5136a-3f01-4054-8de8-987963d4b877" />
 
 ### Add / Edit Drone
-![Add Drone](screenshots/add-drone.png)
+<img width="1528" height="658" alt="image" src="https://github.com/user-attachments/assets/882a529c-15ce-4ebb-9695-943d937b5bf0" />
 
 ### Add Drone Type
-![Add Drone Type](screenshots/add-type.png)
+<img width="1552" height="369" alt="image" src="https://github.com/user-attachments/assets/d2a02fba-2cd4-4b1d-a293-df05012a8ad3" />
+
 
 ### Normalized Database (`drone_objects`)
-![Database Table](screenshots/database.png)
+<img width="1765" height="836" alt="image" src="https://github.com/user-attachments/assets/0e946410-1f28-42d6-a2c4-d607bc848f62" />
+
+<img width="1373" height="664" alt="image" src="https://github.com/user-attachments/assets/fd920d2f-fa1b-4361-8609-705f6ae12dc6" />
 
 ---
 
@@ -152,4 +154,4 @@ In `backend/public/index.php`, update the MySQL username/password if your local 
 cd public
 php -S localhost:9007
 ```
-Then open **http://localhost:9007** in your browser.
+Then open **http://localhost** in your browser.
